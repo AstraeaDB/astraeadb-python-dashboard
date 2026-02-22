@@ -1,0 +1,199 @@
+/*
+ * Dark theme stylesheet for the AstraeaDB Python Dashboard.
+ * Mirrors the R Shiny dashboard's colour scheme.
+ */
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+body {
+    background-color: #1a1a2e;
+    color: #ecf0f1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar
+   --------------------------------------------------------------------------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background-color: #0f3460;
+    padding: 20px 10px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h3 {
+    color: #ecf0f1;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sidebar .nav-link {
+    color: #bdc3c7 !important;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ecf0f1 !important;
+}
+
+.sidebar .nav-link.active {
+    background-color: #3498db !important;
+    color: #fff !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Main content area
+   --------------------------------------------------------------------------- */
+.main-content {
+    margin-left: 220px;
+    padding: 20px 30px;
+    min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------------
+   Tab titles
+   --------------------------------------------------------------------------- */
+.tab-title {
+    color: #ecf0f1;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3498db;
+}
+
+/* ---------------------------------------------------------------------------
+   Metric cards (value boxes)
+   --------------------------------------------------------------------------- */
+.metric-card {
+    background-color: #16213e;
+    border: 1px solid #2c3e50;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.15s;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+}
+
+.metric-card .card-title {
+    font-size: 0.85rem;
+}
+
+.metric-card .card-value {
+    color: #3498db;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   Chart cards
+   --------------------------------------------------------------------------- */
+.chart-card {
+    background-color: #16213e;
+    border: 1px solid #2c3e50;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.chart-card h5 {
+    color: #ecf0f1;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+/* ---------------------------------------------------------------------------
+   Connection status badge
+   --------------------------------------------------------------------------- */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.status-connected {
+    background-color: #2ecc71;
+    color: #1a1a2e;
+}
+
+.status-disconnected {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.status-loading {
+    background-color: #f39c12;
+    color: #1a1a2e;
+}
+
+/* ---------------------------------------------------------------------------
+   Data loading progress
+   --------------------------------------------------------------------------- */
+.progress-text {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn-refresh {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbar (dark theme friendly)
+   --------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+::-webkit-scrollbar-thumb {
+    background: #2c3e50;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3498db;
+}
+
+/* ---------------------------------------------------------------------------
+   DataTable overrides (dark theme)
+   --------------------------------------------------------------------------- */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td {
+    font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}
